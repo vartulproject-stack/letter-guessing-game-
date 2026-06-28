@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Letter Guessing Game | Mission Dubai</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body{font-family:Arial;background:linear-gradient(135deg,#667eea,#764ba2);color:white;display:flex;justify-content:center;align-items:center;min-height:100vh;margin:0}
+       .container{background:rgba(0,0,0,0.3);padding:30px;border-radius:15px;text-align:center;width:90%;max-width:350px}
+        h1{margin:0 0 10px;font-size:28px}
+       .mission{color:#FFD700;font-weight:bold;margin-bottom:20px}
+        input{padding:15px;font-size:24px;width:60px;text-align:center;text-transform:uppercase;border:none;border-radius:8px;margin:10px}
+        button{padding:12px 25px;font-size:16px;background:#FFD700;color:#333;border:none;border-radius:8px;cursor:pointer;font-weight:bold;margin:5px}
+        #hint{font-size:20px;margin:20px 0;min-height:30px;font-weight:bold}
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Guess The Letter 🎯</h1>
+        <p class="mission">Mission: Dubai Job Before 19 ✈️🚀</p>
+        <p>Computer ne A-Z me se ek letter socha hai</p>
+        <input type="text" id="guessInput" maxlength="1" placeholder="A-Z">
+        <button onclick="checkGuess()">Guess Karo</button>
+        <p id="hint"></p>
+        <p id="attempts">Attempts: 0</p>
+        <button id="resetBtn" onclick="resetGame()" style="display:none;">Dubara Khelo</button>
+    </div>
+    <script>
+        let secretLetter='',attempts=0,gameOver=false;
+        function generateLetter(){const l='ABCDEFGHIJKLMNOPQRSTUVWXYZ';secretLetter=l[Math.floor(Math.random()*26)];}
+        function checkGuess(){if(gameOver)return;const i=document.getElementById('guessInput');const g=i.value.toUpperCase();const h=document.getElementById('hint');if(!g||g<'A'||g>'Z'){h.textContent='Bhai A-Z ke bich daal 😅';h.style.color='#FF6B6B';return}attempts++;document.getElementById('attempts').textContent=`Attempts: ${attempts}`;if(g===secretLetter){h.innerHTML='Jeet gya Billionaire! 💎<br>Mai chala Dubai ✈️';h.style.color='#51CF66';gameOver=true;document.getElementById('resetBtn').style.display='inline-block'}else if(g<secretLetter){h.textContent='Thoda bda soch 🔼';h.style.color='#FFD43B'}else{h.textContent='Thoda chota soch 🔽';h.style.color='#FFD43B'}i.value='';i.focus()}
+        function resetGame(){generateLetter();attempts=0;gameOver=false;document.getElementById('hint').textContent='';document.getElementById('attempts').textContent='Attempts: 0';document.getElementById('guessInput').value='';document.getElementById('resetBtn').style.display='none'}
+        document.getElementById('guessInput').addEventListener('keypress',e=>{if(e.key==='Enter')checkGuess()});
+        generateLetter();
+    </script>
+</body>
+</html>
